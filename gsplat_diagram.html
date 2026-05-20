@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Two paths into COGS 160 production</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0d121a;
+    --panel: #141b26;
+    --text: #f4f7fb;
+    --muted: #b5bfcc;
+    --accent: #77d9ff;
+    --good: #4ade80;
+    --bad: #f87171;
+    --warn: #fbbf24;
+    --border: rgba(255,255,255,0.12);
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 28px 64px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0 0 28px;
+    color: var(--muted);
+    max-width: 760px;
+  }
+  .insight {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 22px 0 28px;
+    font-size: 15px;
+  }
+  .insight strong { color: var(--accent); }
+  .diagram {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 26px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 820px) {
+    .legend { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .card.good { border-top: 3px solid var(--good); }
+  .card.bridge { border-top: 3px solid var(--accent); }
+  .card.bad { border-top: 3px solid var(--bad); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+  .card h3 .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .good .tag { background: rgba(74,222,128,0.16); color: var(--good); }
+  .bridge .tag { background: rgba(119,217,255,0.16); color: var(--accent); }
+  .bad .tag { background: rgba(248,113,113,0.16); color: var(--bad); }
+  .card p, .card ul {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+  footer {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .mermaid { font-family: inherit; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Two paths into COGS 160 production</h1>
+    <p>Digital assets and real-world scenes share a destination, but they take different paths to get there. The error isn't Gaussian Splatting — it's <strong>routing an asset that's already digital through a photo + splat detour</strong>.</p>
+  </header>
+
+  <div class="insight">
+    <strong>The rule:</strong> match the path to the <em>source</em>. Game assets go in directly. Reality must be bridged by a photo → gsplat pipeline. Crossing the streams is the anti-pattern.
+  </div>
+
+  <div class="diagram">
+    <div class="mermaid">
+flowchart TD
+    INF["<b>Infinigen</b><br/><i>procedural generator</i>"]
+    ASSET["<b>Game asset</b><br/><i>mesh + PBR + semantics</i>"]
+    REAL["<b>Real life</b> ✓<br/><i>physical scene</i>"]
+    PHOTO["<b>Photo</b><br/><i>multi-view capture</i>"]
+    SPLAT["<b>Gaussian Splat</b><br/><i>radiance field</i>"]
+    PROD(["<b>COGS 160 Production</b>"])
+
+    INF --> ASSET
+    REAL --> PHOTO
+    PHOTO --> SPLAT
+    ASSET -->|"✓ direct: keep structure"| PROD
+    SPLAT -->|"✓ bridges reality in"| PROD
+    ASSET -.->|"✗ anti-pattern: throws away what you had"| PHOTO
+
+    classDef src     fill:#1a2433,stroke:#8aa0b8,color:#f4f7fb,stroke-width:1.5px
+    classDef asset   fill:#0f2a1a,stroke:#4ade80,color:#e8fff0,stroke-width:2px
+    classDef real    fill:#0f2030,stroke:#77d9ff,color:#cdeeff,stroke-width:2px
+    classDef bridge  fill:#15263a,stroke:#77d9ff,color:#cdeeff,stroke-width:2px
+    classDef sink    fill:#241a2e,stroke:#c084fc,color:#f3e8ff,stroke-width:2.5px
+
+    class INF src
+    class ASSET asset
+    class REAL real
+    class PHOTO,SPLAT bridge
+    class PROD sink
+
+    linkStyle 0 stroke:#8aa0b8,stroke-width:2px
+    linkStyle 1 stroke:#77d9ff,stroke-width:2px
+    linkStyle 2 stroke:#77d9ff,stroke-width:2px
+    linkStyle 3 stroke:#4ade80,stroke-width:3px
+    linkStyle 4 stroke:#fbbf24,stroke-width:3px
+    linkStyle 5 stroke:#f87171,stroke-width:3px,stroke-dasharray:6 4
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="card good">
+      <h3><span class="tag">Green ✓</span> Direct asset path</h3>
+      <p>Infinigen → game asset → production.</p>
+      <ul>
+        <li>You already have mesh, materials, semantics</li>
+        <li>Editable, animatable, riggable in-engine</li>
+        <li>No information thrown away</li>
+      </ul>
+    </div>
+    <div class="card bridge">
+      <h3><span class="tag">Blue/Yellow ✓</span> Reality bridge</h3>
+      <p>Real life → photo → gsplat → production.</p>
+      <ul>
+        <li>The only way to get real photons into the engine</li>
+        <li>Captures lighting, materials, micro-detail you can't author</li>
+        <li>Trade: no mesh / no edits — it's a frozen visual</li>
+      </ul>
+    </div>
+    <div class="card bad">
+      <h3><span class="tag">Red ✗</span> Anti-pattern detour</h3>
+      <p>Game asset → photo → gsplat.</p>
+      <ul>
+        <li>Round-trips your asset through a camera you didn't need</li>
+        <li>Deletes structure (mesh, PBR, rigging) you started with</li>
+        <li>Outputs a worse version of what you already had</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Heuristic:</strong> ask "is my source already digital?" If yes, go green. If no, take the bridge. Never use the bridge as a detour.
+  </div>
+
+  <footer>
+    Diagram source: <code>gsplat_diagram.html</code> · render powered by Mermaid.js
+  </footer>
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      background: '#141b26',
+      primaryColor: '#1a2433',
+      primaryTextColor: '#f4f7fb',
+      primaryBorderColor: '#77d9ff',
+      lineColor: '#8aa0b8',
+      fontFamily: 'system-ui, sans-serif',
+      fontSize: '14px'
+    },
+    flowchart: { curve: 'basis', padding: 22, nodeSpacing: 60, rankSpacing: 70 }
+  });
+</script>
+</body>
+</html>
